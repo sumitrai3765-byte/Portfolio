@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumeet Rai — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8faff;
+  --ink:#0e1330;
+  --ink2:#2d3561;
+  --white:#ffffff;
+  --grad:linear-gradient(90deg,#0ea5e9,#2563eb,#7c3aed,#c026d3);
+  --grad-diag:linear-gradient(135deg,#0ea5e9,#2563eb,#7c3aed,#c026d3);
+  --card-border:rgba(79,70,229,.14);
+  --card-shadow:0 4px 24px rgba(30,41,99,.08),0 1px 4px rgba(30,41,99,.06);
+  --card-shadow-lg:0 8px 40px rgba(30,41,99,.12),0 2px 8px rgba(30,41,99,.08);
+  --radius:22px;
+  --font:'Sora',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:var(--font);
+  font-weight:300;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  cursor:none;
+}
+body::before{
+  content:'';
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 0% 0%,rgba(14,165,233,.08) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 60% at 100% 100%,rgba(124,58,237,.09) 0%,transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+/* CURSOR */
+#cursor-dot{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);pointer-events:none;z-index:99999;transition:width .2s,height .2s,background .2s}
+#cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:2px solid rgba(37,99,235,.5);transform:translate(-50%,-50%);pointer-events:none;z-index:99998;transition:width .3s,height .3s,border-color .3s;will-change:transform}
+body.hovering #cursor-dot{width:12px;height:12px;background:#2563eb}
+body.hovering #cursor-ring{width:52px;height:52px;border-color:#7c3aed}
+/* PRELOADER */
+#preloader{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:var(--ink)}
+#preloader-inner{text-align:center}
+#preloader-pct{font-family:var(--font);font-size:clamp(5rem,15vw,10rem);font-weight:800;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+#preloader-bar-track{width:320px;height:3px;background:rgba(255,255,255,.15);border-radius:99px;margin:1.5rem auto 0;overflow:hidden}
+#preloader-bar-fill{height:100%;width:0%;background:var(--grad);border-radius:99px;transition:width .05s linear}
+#curtain-top,#curtain-bot{position:fixed;left:0;right:0;height:50vh;background:var(--ink);z-index:99989;transition:transform .8s cubic-bezier(.77,0,.18,1)}
+#curtain-top{top:0}
+#curtain-bot{bottom:0}
+/* SCROLL PROGRESS */
+#scroll-bar{position:fixed;top:0;left:0;height:3px;background:var(--grad);z-index:9999;width:0%;transition:width .1s linear}
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  padding:.9rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  transform:translateY(-100%);
+  transition:transform .6s cubic-bezier(.77,0,.18,1),background .3s,box-shadow .3s;
+}
+nav.visible{transform:translateY(0)}
+nav.scrolled{background:rgba(248,250,255,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 2px 24px rgba(30,41,99,.1)}
+.nav-logo{font-weight:800;font-size:1.1rem;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--ink2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#2563eb}
+/* CANVAS */
+#bg-canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+/* SECTIONS */
+section{position:relative;z-index:2}
+.container{max-width:1240px;margin:0 auto;padding:0 5%}
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:6rem 5% 4rem;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1240px;margin:0 auto;width:100%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.3em;color:var(--ink2);margin-bottom:1.5rem;opacity:0}
+.hero-eyebrow span{width:24px;height:2px;background:var(--grad);display:inline-block;border-radius:2px}
+.hero-name{font-size:clamp(3rem,6vw,5.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:.5rem}
+.hero-name .line1{display:block;overflow:hidden}
+.hero-name .line2{display:block;overflow:hidden;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200%;animation:gradShift 4s ease infinite}
+.char{display:inline-block;transform:translateY(110%) rotate(8deg);opacity:0}
+.hero-tagline{font-size:1.1rem;font-weight:300;line-height:1.7;color:var(--ink2);max-width:480px;margin-bottom:2.5rem;opacity:0;transform:translateY(20px)}
+.hero-tagline strong{font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:2.5rem;opacity:0;transform:translateY(20px)}
+.hero-stat{padding:.75rem 1rem .75rem 1.2rem;border-left:4px solid;border-image:var(--grad) 1}
+.hero-stat-num{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.hero-stat-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--ink2);display:block;margin-top:.1rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;transform:translateY(20px)}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;border-radius:99px;font-family:var(--font);font-size:.9rem;font-weight:700;letter-spacing:.02em;border:none;cursor:none;background:var(--grad);background-size:200%;color:#fff;position:relative;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn-primary::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .5s}
+.btn-primary:hover::after{left:150%}
+.btn-primary:hover{box-shadow:0 8px 30px rgba(124,58,237,.4);transform:translateY(-2px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;border-radius:99px;font-family:var(--font);font-size:.9rem;font-weight:700;letter-spacing:.02em;border:2px solid var(--card-border);cursor:none;background:transparent;color:var(--ink);text-decoration:none;transition:all .3s}
+.btn-secondary:hover{border-color:#7c3aed;color:#7c3aed;transform:translateY(-2px)}
+/* HERO PHOTO */
+.hero-photo-wrap{position:relative;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.95)}
+.photo-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:conic-gradient(from 0deg,#0ea5e9,#2563eb,#7c3aed,#c026d3,#0ea5e9);animation:spinGlow 6s linear infinite;filter:blur(20px);opacity:.5}
+.photo-ring{position:absolute;width:360px;height:360px;border-radius:50%;border:2px dashed rgba(124,58,237,.4);animation:spinRing 12s linear infinite}
+.photo-frame{width:280px;height:280px;border-radius:50%;background:var(--white);padding:10px;box-shadow:var(--card-shadow-lg);position:relative;z-index:2;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.photo-frame img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.photo-placeholder{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#e0e7ff,#ddd6fe);display:flex;align-items:center;justify-content:center;font-size:5rem}
+.orbit-dot{position:absolute;width:14px;height:14px;border-radius:50%;z-index:3}
+.orbit-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;opacity:.4;filter:blur(4px)}
+.orbit-dot:nth-child(1){background:#0ea5e9;top:10%;right:5%;animation:orbitFloat 3s ease-in-out infinite}
+.orbit-dot:nth-child(1)::after{background:#0ea5e9}
+.orbit-dot:nth-child(2){background:#7c3aed;bottom:15%;left:8%;animation:orbitFloat 4s ease-in-out infinite .8s}
+.orbit-dot:nth-child(2)::after{background:#7c3aed}
+.orbit-dot:nth-child(3){background:#c026d3;top:55%;right:2%;animation:orbitFloat 3.5s ease-in-out infinite 1.4s}
+.orbit-dot:nth-child(3)::after{background:#c026d3}
+.achievement-chip{position:absolute;z-index:4;background:var(--white);border:1px solid var(--card-border);border-radius:30px;padding:.45rem 1rem;font-size:.72rem;font-weight:700;color:var(--ink);box-shadow:var(--card-shadow);white-space:nowrap;letter-spacing:.02em}
+.achievement-chip .chip-icon{font-size:.9rem;margin-right:.3rem}
+.chip1{top:-20px;left:-60px;animation:chipFloat 4s ease-in-out infinite}
+.chip2{bottom:10px;left:-80px;animation:chipFloat 4s ease-in-out infinite .7s}
+.chip3{top:20px;right:-70px;animation:chipFloat 4s ease-in-out infinite 1.3s}
+/* WATERMARK */
+.watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(8rem,20vw,18rem);font-weight:800;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(37,99,235,.06);pointer-events:none;white-space:nowrap;z-index:1;will-change:transform}
+/* SECTION HEADERS */
+.section-eyebrow{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.3em;color:var(--ink2);margin-bottom:.75rem;opacity:.7}
+.section-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.5rem}
+.section-title em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800}
+.section-num{font-size:clamp(5rem,12vw,9rem);font-weight:800;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(37,99,235,.12);line-height:1;display:block}
+/* MARQUEE */
+.marquee-wrap{margin:3rem 0;overflow:hidden;transform:rotate(-1.2deg);background:var(--grad);padding:.7rem 0}
+.marquee-wrap.outline{background:transparent;border-top:2px solid;border-bottom:2px solid;border-image:var(--grad) 1}
+.marquee-track{display:flex;width:max-content;animation:marqueeScroll 28s linear infinite}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+.marquee-item{display:flex;align-items:center;gap:1.5rem;padding:0 1.5rem;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;white-space:nowrap}
+.marquee-wrap .marquee-item{color:#fff}
+.marquee-wrap.outline .marquee-item{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.marquee-dot{opacity:.7}
+/* ABOUT */
+#about{padding:7rem 0}
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start}
+.about-quote-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--card-border);box-shadow:var(--card-shadow-lg);padding:2.5rem;position:relative;overflow:hidden}
+.about-quote-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+.about-quote-card::after{content:'\201C';position:absolute;top:-1rem;right:2rem;font-size:10rem;font-weight:800;line-height:1;color:rgba(124,58,237,.06);font-family:Georgia,serif}
+.about-quote-card p{font-size:1.05rem;line-height:1.85;color:var(--ink2);position:relative;z-index:1}
+.stat-band{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--card-border);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;margin-top:2rem}
+.stat-cell{background:var(--white);padding:1.5rem 1.2rem;text-align:center}
+.stat-cell-num{font-size:2rem;font-weight:800;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.stat-cell-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ink2);display:block;margin-top:.2rem;opacity:.7}
+/* EXPERIENCE */
+#experience{padding:7rem 0}
+.exp-stack{position:relative}
+.exp-card{
+  position:sticky;
+  top:100px;
+  background:var(--white);
+  border-radius:var(--radius);
+  border:1px solid var(--card-border);
+  box-shadow:var(--card-shadow-lg);
+  padding:2.5rem;
+  margin-bottom:2rem;
+  overflow:hidden;
+  transform-origin:top center;
+  transition:transform .4s,opacity .4s;
+}
+.exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+.exp-num{font-size:clamp(5rem,10vw,8rem);font-weight:800;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(37,99,235,.1);line-height:1;margin-bottom:1rem}
+.exp-date{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.25em;color:var(--ink2);opacity:.6;margin-bottom:.5rem}
+.exp-title{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.4rem}
+.exp-company{font-size:1rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1.5rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.exp-bullets li{font-size:.95rem;line-height:1.7;color:var(--ink2);padding-left:1.2rem;position:relative}
+.exp-bullets li::before{content:'◆';position:absolute;left:0;font-size:.5rem;top:.35rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.exp-bullets li strong{font-weight:700;color:var(--ink)}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.exp-tag{padding:.3rem .85rem;border-radius:99px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:1px solid;border-image:var(--grad) 1;background:transparent;color:var(--ink2)}
+/* SKILLS */
+#skills{padding:7rem 0}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:3rem}
+.skill-card{
+  background:var(--white);
+  border-radius:var(--radius);
+  border:1px solid var(--card-border);
+  box-shadow:var(--card-shadow);
+  padding:2rem;
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+  cursor:none;
+}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+.skill-card-glow{position:absolute;width:200px;height:200px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(124,58,237,.12) 0%,transparent 70%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
+.skill-card:hover .skill-card-glow{opacity:1}
+.skill-card:hover{transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:var(--card-shadow-lg)}
+.skill-card-num{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.3em;color:var(--ink2);opacity:.5;margin-bottom:.5rem}
+.skill-card-title{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-tag{padding:.35rem .9rem;border-radius:99px;font-size:.72rem;font-weight:700;background:rgba(37,99,235,.06);color:var(--ink2);border:1px solid rgba(37,99,235,.1);transition:all .25s;cursor:none}
+.skill-tag:hover{background:var(--grad);color:#fff;border-color:transparent}
+/* TOOLS MARQUEE */
+.tools-marquee-wrap{overflow:hidden}
+.tools-track{display:flex;width:max-content;animation:marqueeScroll 22s linear infinite;gap:1rem}
+.tools-track:hover{animation-play-state:paused}
+.tool-pill{padding:.45rem 1.2rem;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap;border:1px solid var(--card-border);background:var(--white);color:var(--ink);transition:all .25s}
+.tool-pill:hover{background:var(--grad);color:#fff;border-color:transparent}
+/* HONORS */
+#honors{padding:7rem 0}
+.honors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.honor-card{
+  background:var(--white);
+  border-radius:var(--radius);
+  border:1px solid var(--card-border);
+  box-shadow:var(--card-shadow);
+  padding:2rem;
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.honor-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+.honor-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow-lg)}
+.honor-icon{font-size:1.5rem;margin-bottom:1rem;display:block;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.honor-title{font-size:1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.4rem;line-height:1.3}
+.honor-org{font-size:.78rem;font-weight:600;color:var(--ink2);opacity:.65;text-transform:uppercase;letter-spacing:.15em}
+/* EDUCATION */
+#education{padding:7rem 0}
+.edu-row{
+  display:grid;
+  grid-template-columns:100px 1fr auto;
+  gap:2rem;
+  align-items:center;
+  padding:1.5rem 0;
+  border-bottom:1px solid var(--card-border);
+  transition:transform .3s;
+  cursor:default;
+}
+.edu-row:hover{transform:translateX(8px)}
+.edu-year{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ink2);opacity:.55}
+.edu-degree{font-size:1rem;font-weight:700;margin-bottom:.2rem}
+.edu-inst{font-size:.85rem;color:var(--ink2);font-weight:300}
+.edu-score{font-size:1.4rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.03em;white-space:nowrap}
+/* CONTACT */
+#contact{padding:7rem 0;text-align:center}
+.lets-talk{
+  font-size:clamp(3rem,10vw,8rem);
+  font-weight:800;
+  letter-spacing:-.04em;
+  color:transparent;
+  -webkit-text-stroke:2px var(--ink);
+  position:relative;
+  display:inline-block;
+  cursor:none;
+  overflow:hidden;
+  line-height:1;
+  margin-bottom:3rem;
+}
+.lets-talk-fill{
+  position:absolute;
+  inset:0;
+  background:var(--grad);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  -webkit-text-stroke:0;
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path .5s cubic-bezier(.77,0,.18,1);
+}
+.lets-talk:hover .lets-talk-fill{clip-path:inset(0 0% 0 0)}
+.contact-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1000px;margin:0 auto 3rem}
+.contact-card{
+  background:var(--white);
+  border-radius:var(--radius);
+  border:1px solid var(--card-border);
+  box-shadow:var(--card-shadow);
+  padding:2rem 1.5rem;
+  text-align:center;
+  text-decoration:none;
+  color:var(--ink);
+  transition:transform .3s,box-shadow .3s;
+  position:relative;
+  overflow:hidden;
+}
+.contact-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+.contact-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow-lg)}
+.contact-card-icon{font-size:1.6rem;display:block;margin-bottom:.75rem}
+.contact-card-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.25em;color:var(--ink2);opacity:.6;display:block;margin-bottom:.4rem}
+.contact-card-value{font-size:.88rem;font-weight:600;word-break:break-all;color:var(--ink)}
+.open-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.4rem;border-radius:99px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);font-size:.82rem;font-weight:700;color:#16a34a}
+.open-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s ease-in-out infinite}
+/* FOOTER */
+footer{padding:3rem 5%;text-align:center;border-top:1px solid var(--card-border)}
+.footer-name{font-weight:800;font-size:1rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.02em}
+.footer-copy{font-size:.78rem;color:var(--ink2);opacity:.5;margin-top:.4rem;font-weight:300}
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+/* KEYFRAMES */
+@keyframes gradShift{0%,100%{background-position:0%}50%{background-position:100%}}
+@keyframes spinGlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spinRing{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes orbitFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.1)}}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+@keyframes counterUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:3rem}
+  .hero-photo-wrap{justify-content:center;order:-1}
+  .hero-stats{justify-content:center}
+  .hero-ctas{justify-content:center}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .stat-band{grid-template-columns:repeat(2,1fr)}
+  .skills-grid{grid-template-columns:1fr}
+  .honors-grid{grid-template-columns:1fr 1fr}
+  .contact-cards{grid-template-columns:repeat(2,1fr)}
+  .edu-row{grid-template-columns:1fr;gap:.5rem}
+  .edu-score{text-align:left}
+  #cursor-dot,#cursor-ring{display:none}
+  body{cursor:auto}
+}
+@media(max-width:560px){
+  .honors-grid{grid-template-columns:1fr}
+  .chip1,.chip2,.chip3{display:none}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<!-- PRELOADER -->
+<div id="preloader">
+  <div id="preloader-inner">
+    <div id="preloader-pct">0</div>
+    <div id="preloader-bar-track"><div id="preloader-bar-fill"></div></div>
+  </div>
+</div>
+<div id="curtain-top"></div>
+<div id="curtain-bot"></div>
+<!-- SCROLL PROGRESS -->
+<div id="scroll-bar"></div>
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">SR</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://github.com/sumitrai3765-byte" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+<!-- 3D CANVAS -->
+<canvas id="bg-canvas"></canvas>
+<!-- HERO -->
+<section id="hero">
+  <div class="watermark" id="watermark">GROWTH</div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow" id="hero-eyebrow">
+        <span></span>
+        Data Analyst · Delhi
+        <span></span>
+      </div>
+      <h1 class="hero-name">
+        <span class="line1" id="name-line1">Sumeet</span>
+        <span class="line2" id="name-line2">Rai</span>
+      </h1>
+      <p class="hero-tagline" id="hero-tagline">
+        I make data <strong>useful.</strong> SQL, Python, Power BI — whatever it takes to turn a <strong>100K-row spreadsheet</strong> into a clear business answer.
+      </p>
+      <div class="hero-stats" id="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="51" data-suffix="K+">0</span>
+          <span class="hero-stat-label">Rows Analyzed with SQL</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="60" data-suffix="%">0</span>
+          <span class="hero-stat-label">Faster Reporting via Excel</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="15" data-suffix="+">0</span>
+          <span class="hero-stat-label">DAX Measures in Power BI</span>
+        </div>
+      </div>
+      <div class="hero-ctas" id="hero-ctas">
+        <a href="#contact" class="btn-primary" id="btn-mag">Contact Me →</a>
+        <a href="#experience" class="btn-secondary">View Work</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo-wrap" id="hero-photo">
+        <div class="photo-glow"></div>
+        <div class="photo-ring"></div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="photo-frame" id="photo-tilt">
+          <div class="photo-placeholder">👤</div>
+        </div>
+        <div class="achievement-chip chip1"><span class="chip-icon">🗄️</span>51K+ Rows Analyzed</div>
+        <div class="achievement-chip chip2"><span class="chip-icon">⚡</span>60% Faster Reports</div>
+        <div class="achievement-chip chip3"><span class="chip-icon">📊</span>IBM Certified</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- MARQUEE 1 -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">SQL Analysis <span class="marquee-dot">◆</span> Power BI <span class="marquee-dot">◆</span> Python <span class="marquee-dot">◆</span> Data Storytelling <span class="marquee-dot">◆</span> Business Intelligence <span class="marquee-dot">◆</span> Customer Segmentation <span class="marquee-dot">◆</span> RFM Modeling <span class="marquee-dot">◆</span> Dashboard Design <span class="marquee-dot">◆</span></div>
+    <div class="marquee-item">SQL Analysis <span class="marquee-dot">◆</span> Power BI <span class="marquee-dot">◆</span> Python <span class="marquee-dot">◆</span> Data Storytelling <span class="marquee-dot">◆</span> Business Intelligence <span class="marquee-dot">◆</span> Customer Segmentation <span class="marquee-dot">◆</span> RFM Modeling <span class="marquee-dot">◆</span> Dashboard Design <span class="marquee-dot">◆</span></div>
+  </div>
+</div>
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-num reveal">01</span>
+        <div class="section-eyebrow reveal">About Me</div>
+        <h2 class="section-title reveal">Turning <em>noise</em> into narrative</h2>
+        <div class="about-quote-card reveal">
+          <p>"Numbers don't speak for themselves — they never did. Someone has to ask the right question, clean the noise, and build the bridge between what the data holds and what the business needs to hear. That's the work I show up for."</p>
+        </div>
+      </div>
+      <div>
+        <div class="reveal" style="padding-top:5rem">
+          <p style="font-size:1.05rem;line-height:1.85;color:var(--ink2);margin-bottom:1.5rem">
+            I'm a self-taught Data Analyst with a non-traditional background — B.A. &amp; M.A. degrees — who built a career through relentless curiosity, portfolio projects, and certifications that matter.
+          </p>
+          <p style="font-size:1.05rem;line-height:1.85;color:var(--ink2)">
+            At Mentra AI, I ran SQL on 51K+ row datasets, built Power BI dashboards that cut reporting time by 60%, and used K-Means clustering to identify the top 18% of customers driving 52% of revenue.
+          </p>
+        </div>
+        <div class="stat-band reveal">
+          <div class="stat-cell"><span class="stat-cell-num counter" data-count="51">0</span><span class="stat-cell-label">K+ Rows SQL</span></div>
+          <div class="stat-cell"><span class="stat-cell-num counter" data-count="60">0</span><span class="stat-cell-label">% Time Saved</span></div>
+          <div class="stat-cell"><span class="stat-cell-num counter" data-count="18">0</span><span class="stat-cell-label">% Top Customers</span></div>
+          <div class="stat-cell"><span class="stat-cell-num counter" data-count="52">0</span><span class="stat-cell-label">% Revenue Share</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- MARQUEE 2 -->
+<div class="marquee-wrap outline">
+  <div class="marquee-track">
+    <div class="marquee-item">K-Means Clustering <span class="marquee-dot">◆</span> DAX Measures <span class="marquee-dot">◆</span> Pandas <span class="marquee-dot">◆</span> Power Query <span class="marquee-dot">◆</span> Scikit-learn <span class="marquee-dot">◆</span> Window Functions <span class="marquee-dot">◆</span> RFM Analysis <span class="marquee-dot">◆</span> Data Cleaning <span class="marquee-dot">◆</span></div>
+    <div class="marquee-item">K-Means Clustering <span class="marquee-dot">◆</span> DAX Measures <span class="marquee-dot">◆</span> Pandas <span class="marquee-dot">◆</span> Power Query <span class="marquee-dot">◆</span> Scikit-learn <span class="marquee-dot">◆</span> Window Functions <span class="marquee-dot">◆</span> RFM Analysis <span class="marquee-dot">◆</span> Data Cleaning <span class="marquee-dot">◆</span></div>
+  </div>
+</div>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-eyebrow reveal">Experience</div>
+    <h2 class="section-title reveal">Work that <em>moves</em> the needle</h2>
+    <div class="exp-stack">
+      <div class="exp-card reveal">
+        <div class="exp-num">01</div>
+        <div class="exp-date">Feb 2025 – Mar 2026</div>
+        <div class="exp-title">Data Analyst</div>
+        <div class="exp-company">Mentra AI LLP</div>
+        <ul class="exp-bullets">
+          <li>Ran SQL analysis on a <strong>51K+ row dataset</strong>, extracting 12+ actionable business insights using CTEs, window functions, and subqueries.</li>
+          <li>Built Power BI dashboards on <strong>100K+ rows</strong> of sales data, reducing reporting time by <strong>60%</strong> with 15+ DAX measures and drill-down slicers.</li>
+          <li>Automated data workflows with <strong>Python (Pandas + Scikit-learn)</strong>, cutting manual data prep from hours to minutes.</li>
+          <li>Applied <strong>RFM + K-Means clustering</strong> to identify the top <strong>18% of customers</strong> responsible for <strong>52% of revenue</strong>.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL</span>
+          <span class="exp-tag">Python</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">K-Means</span>
+          <span class="exp-tag">RFM</span>
+          <span class="exp-tag">Pandas</span>
+          <span class="exp-tag">DAX</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-eyebrow reveal">Skills</div>
+    <h2 class="section-title reveal">My <em>toolkit</em></h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-glow"></div>
+        <div class="skill-card-num">01 / Databases</div>
+        <div class="skill-card-title">SQL & Data Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">CTEs</span>
+          <span class="skill-tag">Window Functions</span>
+          <span class="skill-tag">Subqueries</span>
+          <span class="skill-tag">Views</span>
+          <span class="skill-tag">Joins</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-glow"></div>
+        <div class="skill-card-num">02 / Visualisation</div>
+        <div class="skill-card-title">Business Intelligence</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">DAX</span>
+          <span class="skill-tag">Power Query</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Pivot Tables</span>
+          <span class="skill-tag">Combo Charts</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-glow"></div>
+        <div class="skill-card-num">03 / Programming</div>
+        <div class="skill-card-title">Python & Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">K-Means</span>
+          <span class="skill-tag">RFM</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-glow"></div>
+        <div class="skill-card-num">04 / Tools</div>
+        <div class="skill-card-title">Workflow & Dev</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git & GitHub</span>
+          <span class="skill-tag">MS Office</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Power Query</span>
+          <span class="skill-tag">Jupyter</span>
+        </div>
+      </div>
+    </div>
+    <div class="tools-marquee-wrap reveal">
+      <div class="tools-track">
+        <span class="tool-pill">MySQL</span>
+        <span class="tool-pill">Power BI</span>
+        <span class="tool-pill">Python</span>
+        <span class="tool-pill">Pandas</span>
+        <span class="tool-pill">Scikit-learn</span>
+        <span class="tool-pill">Excel</span>
+        <span class="tool-pill">DAX</span>
+        <span class="tool-pill">Power Query</span>
+        <span class="tool-pill">Matplotlib</span>
+        <span class="tool-pill">NumPy</span>
+        <span class="tool-pill">Git</span>
+        <span class="tool-pill">GitHub</span>
+        <span class="tool-pill">MS Office</span>
+        <span class="tool-pill">Jupyter</span>
+        <span class="tool-pill">MySQL</span>
+        <span class="tool-pill">Power BI</span>
+        <span class="tool-pill">Python</span>
+        <span class="tool-pill">Pandas</span>
+        <span class="tool-pill">Scikit-learn</span>
+        <span class="tool-pill">Excel</span>
+        <span class="tool-pill">DAX</span>
+        <span class="tool-pill">Power Query</span>
+        <span class="tool-pill">Matplotlib</span>
+        <span class="tool-pill">NumPy</span>
+        <span class="tool-pill">Git</span>
+        <span class="tool-pill">GitHub</span>
+        <span class="tool-pill">MS Office</span>
+        <span class="tool-pill">Jupyter</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- HONORS -->
+<section id="honors">
+  <div class="container">
+    <div class="section-eyebrow reveal">Credentials</div>
+    <h2 class="section-title reveal"><em>Industry</em> recognized</h2>
+    <div class="honors-grid">
+      <div class="honor-card reveal">
+        <span class="honor-icon">◆</span>
+        <div class="honor-title">IBM Data Analyst Professional Certificate</div>
+        <div class="honor-org">IBM · Coursera</div>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">◆</span>
+        <div class="honor-title">Data Analytics Job Simulation</div>
+        <div class="honor-org">Deloitte Australia · Forage</div>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">◆</span>
+        <div class="honor-title">O Level Certification</div>
+        <div class="honor-org">NIELIT · Ministry of Electronics</div>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">◆</span>
+        <div class="honor-title">CCC Certification</div>
+        <div class="honor-org">NIELIT · National Institute</div>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">◆</span>
+        <div class="honor-title">Global Superstore SQL Analysis</div>
+        <div class="honor-org">Portfolio Project · 51K+ Rows</div>
+      </div>
+      <div class="honor-card reveal">
+        <span class="honor-icon">◆</span>
+        <div class="honor-title">E-Commerce Power BI Dashboard</div>
+        <div class="honor-org">Portfolio Project · 100K+ Rows</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-eyebrow reveal">Education</div>
+    <h2 class="section-title reveal">Built on a <em>different</em> foundation</h2>
+    <div class="edu-row reveal">
+      <div class="edu-year">Present</div>
+      <div><div class="edu-degree">IBM Data Analyst Professional Certificate</div><div class="edu-inst">IBM via Coursera</div></div>
+      <div class="edu-score">◆</div>
+    </div>
+    <div class="edu-row reveal">
+      <div class="edu-year">2023</div>
+      <div><div class="edu-degree">Master of Arts (M.A.)</div><div class="edu-inst">Formal Academic Education</div></div>
+      <div class="edu-score">M.A.</div>
+    </div>
+    <div class="edu-row reveal">
+      <div class="edu-year">2021</div>
+      <div><div class="edu-degree">Bachelor of Arts (B.A.)</div><div class="edu-inst">Formal Academic Education</div></div>
+      <div class="edu-score">B.A.</div>
+    </div>
+    <div class="edu-row reveal">
+      <div class="edu-year">NIELIT</div>
+      <div><div class="edu-degree">O Level & CCC Certification</div><div class="edu-inst">National Institute of Electronics & IT</div></div>
+      <div class="edu-score">O + CCC</div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow reveal" style="text-align:center">Get In Touch</div>
+    <div class="reveal">
+      <h2 class="lets-talk">LET'S TALK<span class="lets-talk-fill">LET'S TALK</span></h2>
+    </div>
+    <div class="contact-cards reveal">
+      <a href="mailto:sumitrai3765@gmail.com" class="contact-card">
+        <span class="contact-card-icon">📧</span>
+        <span class="contact-card-label">Email</span>
+        <span class="contact-card-value">sumitrai3765@gmail.com</span>
+      </a>
+      <a href="tel:+918318192184" class="contact-card">
+        <span class="contact-card-icon">📱</span>
+        <span class="contact-card-label">Phone</span>
+        <span class="contact-card-value">+91 8318192184</span>
+      </a>
+      <a href="https://www.linkedin.com/in/sumeet-rai-614712226" target="_blank" class="contact-card">
+        <span class="contact-card-icon">💼</span>
+        <span class="contact-card-label">LinkedIn</span>
+        <span class="contact-card-value">Sumeet Rai</span>
+      </a>
+      <a href="https://github.com/sumitrai3765-byte" target="_blank" class="contact-card">
+        <span class="contact-card-icon">🐙</span>
+        <span class="contact-card-label">GitHub</span>
+        <span class="contact-card-value">sumitrai3765-byte</span>
+      </a>
+    </div>
+    <div class="reveal">
+      <span class="open-badge">Open to Opportunities</span>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Sumeet Rai</div>
+  <div class="footer-copy">© 2025 · Data Analyst · Delhi · Built with purpose</div>
+</footer>
+<script>
+// ─── THREE.JS 3D BACKGROUND ───────────────────────────────────────────────────
+(function(){
+  const script = document.createElement('script');
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  script.onload = initThree;
+  script.onerror = () => {};
+  document.head.appendChild(script);
+
+  function initThree(){
+    const canvas = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 200);
+    camera.position.set(0, 0, 22);
+
+    // Lighting
+    const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambient);
+    const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.2);
+    keyLight.position.set(5, 8, 10);
+    scene.add(keyLight);
+    const blueLight = new THREE.PointLight(0x2563eb, 2, 40);
+    blueLight.position.set(-10, 5, 5);
+    scene.add(blueLight);
+    const violetLight = new THREE.PointLight(0x7c3aed, 2, 40);
+    violetLight.position.set(10, -5, 8);
+    scene.add(violetLight);
+    const pinkLight = new THREE.PointLight(0xc026d3, 1.5, 35);
+    pinkLight.position.set(0, -10, 5);
+    scene.add(pinkLight);
+
+    // Materials
+    const mats = [
+      new THREE.MeshStandardMaterial({color:0xb3d9f5, roughness:.18, metalness:.05}),
+      new THREE.MeshStandardMaterial({color:0xd4b8f0, roughness:.18, metalness:.05}),
+      new THREE.MeshStandardMaterial({color:0xf9c6e8, roughness:.2, metalness:.05}),
+      new THREE.MeshStandardMaterial({color:0xbfe6ff, roughness:.15, metalness:.08}),
+      new THREE.MeshStandardMaterial({color:0xe8d5ff, roughness:.22, metalness:.05}),
+    ];
+
+    // Geometries
+    const shapes = [];
+    const defs = [
+      {geo: new THREE.TorusGeometry(3.2, 1, 32, 64), mat: mats[0], pos:[-8, 3, -10], spd:[.003, .005, .002]},
+      {geo: new THREE.IcosahedronGeometry(2, 1), mat: mats[1], pos:[7, -2, -8], spd:[.006, .003, .004]},
+      {geo: new THREE.TorusKnotGeometry(1.5, .5, 80, 12), mat: mats[2], pos:[-5, -6, -12], spd:[.004, .006, .003]},
+      {geo: new THREE.SphereGeometry(1.8, 32, 32), mat: mats[3], pos:[9, 6, -9], spd:[.005, .004, .006]},
+      {geo: new THREE.SphereGeometry(1.1, 24, 24), mat: mats[4], pos:[-2, 7, -7], spd:[.007, .003, .005]},
+      {geo: new THREE.OctahedronGeometry(1.6, 0), mat: mats[0], pos:[5, -8, -10], spd:[.004, .007, .003]},
+      {geo: new THREE.SphereGeometry(.8, 16, 16), mat: mats[2], pos:[-9, -4, -8], spd:[.008, .005, .006]},
+      {geo: new THREE.TorusGeometry(1.4, .45, 24, 48), mat: mats[1], pos:[1, -9, -11], spd:[.005, .004, .007]},
+    ];
+
+    defs.forEach((d, i) => {
+      const mesh = new THREE.Mesh(d.geo, d.mat);
+      mesh.position.set(d.pos[0], d.pos[1], d.pos[2]);
+      mesh.userData = { spd: d.spd, offset: i * 1.3, basePos: [...d.pos] };
+      scene.add(mesh);
+      shapes.push(mesh);
+    });
+
+    // Particles
+    const ptGeo = new THREE.BufferGeometry();
+    const ptCount = 260;
+    const ptPos = new Float32Array(ptCount * 3);
+    for(let i = 0; i < ptCount; i++){
+      ptPos[i*3]   = (Math.random()-0.5)*60;
+      ptPos[i*3+1] = (Math.random()-0.5)*60;
+      ptPos[i*3+2] = (Math.random()-0.5)*30 - 5;
+    }
+    ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
+    const ptMat = new THREE.PointsMaterial({color:0x8b9bcc, size:.15, transparent:true, opacity:.5});
+    scene.add(new THREE.Points(ptGeo, ptMat));
+
+    let mouseX = 0, mouseY = 0;
+    let targetX = 0, targetY = 0;
+    let scrollY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 6;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 4;
+    });
+
+    window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate(){
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      targetX += (mouseX - targetX) * 0.04;
+      targetY += (mouseY - targetY) * 0.04;
+      camera.position.x += (targetX - camera.position.x) * 0.05;
+      camera.position.y += (-targetY - camera.position.y) * 0.05;
+      camera.position.y -= scrollY * 0.003;
+      camera.lookAt(0, 0, 0);
+
+      shapes.forEach(m => {
+        const {spd, offset, basePos} = m.userData;
+        m.rotation.x += spd[0];
+        m.rotation.y += spd[1];
+        m.rotation.z += spd[2];
+        m.position.y = basePos[1] + Math.sin(t * 0.4 + offset) * 0.8;
+        m.position.x = basePos[0] + Math.cos(t * 0.3 + offset) * 0.4;
+      });
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  }
+})();
+
+// ─── PRELOADER ────────────────────────────────────────────────────────────────
+(function(){
+  const pct = document.getElementById('preloader-pct');
+  const bar = document.getElementById('preloader-bar-fill');
+  let progress = 0;
+  let done = false;
+
+  function tick(){
+    if(done) return;
+    progress += Math.random() * 3.5 + 0.5;
+    if(progress > 100) progress = 100;
+    pct.textContent = Math.floor(progress);
+    bar.style.width = progress + '%';
+    if(progress < 100){
+      setTimeout(tick, 30 + Math.random()*20);
+    } else {
+      setTimeout(revealPage, 400);
+    }
+  }
+
+  function revealPage(){
+    done = true;
+    const top = document.getElementById('curtain-top');
+    const bot = document.getElementById('curtain-bot');
+    const pre = document.getElementById('preloader');
+    pre.style.opacity = '0';
+    pre.style.transition = 'opacity .4s';
+    top.style.transform = 'translateY(-100%)';
+    bot.style.transform = 'translateY(100%)';
+    setTimeout(() => {
+      pre.remove();
+      top.remove();
+      bot.remove();
+      document.getElementById('navbar').classList.add('visible');
+      startHeroAnims();
+    }, 900);
+  }
+
+  setTimeout(tick, 300);
+})();
+
+// ─── HERO ANIMATIONS ─────────────────────────────────────────────────────────
+function startHeroAnims(){
+  const eyebrow = document.getElementById('hero-eyebrow');
+  eyebrow.style.animation = 'none';
+  eyebrow.style.transition = 'opacity .6s .1s, transform .6s .1s';
+  eyebrow.style.opacity = '1';
+  eyebrow.style.transform = 'translateY(0)';
+
+  // Letter-by-letter for line1
+  const line1 = document.getElementById('name-line1');
+  const line2 = document.getElementById('name-line2');
+  const text1 = line1.textContent.trim();
+  const text2 = line2.textContent.trim();
+
+  function spellOut(el, text, delay){
+    el.innerHTML = '';
+    [...text].forEach((ch, i) => {
+      const sp = document.createElement('span');
+      sp.className = 'char';
+      sp.textContent = ch === ' ' ? '\u00A0' : ch;
+      el.appendChild(sp);
+      setTimeout(() => {
+        sp.style.transition = `transform .5s cubic-bezier(.34,1.56,.64,1) ${i*.04}s, opacity .4s ${i*.04}s`;
+        sp.style.transform = 'translateY(0) rotate(0deg)';
+        sp.style.opacity = '1';
+      }, delay + i*40);
+    });
+  }
+
+  spellOut(line1, text1, 300);
+  spellOut(line2, text2, 600);
+
+  const els = [
+    document.getElementById('hero-tagline'),
+    document.getElementById('hero-stats'),
+    document.getElementById('hero-ctas'),
+  ];
+  els.forEach((el, i) => {
+    setTimeout(() => {
+      el.style.transition = 'opacity .7s, transform .7s';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 900 + i*150);
+  });
+
+  const photo = document.getElementById('hero-photo');
+  setTimeout(() => {
+    photo.style.transition = 'opacity .8s .6s, transform .8s .6s';
+    photo.style.opacity = '1';
+    photo.style.transform = 'scale(1)';
+  }, 600);
+
+  // Animate hero stats counters immediately
+  setTimeout(() => {
+    document.querySelectorAll('.hero-stat-num[data-count]').forEach(el => animateCounter(el));
+  }, 1200);
+}
+
+// ─── CURSOR ───────────────────────────────────────────────────────────────────
+(function(){
+  const isTouchDevice = 'ontouchstart' in window;
+  if(isTouchDevice) return;
+
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let cx = 0, cy = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    cx = e.clientX; cy = e.clientY;
+    dot.style.left = cx + 'px';
+    dot.style.top  = cy + 'px';
+  });
+
+  function animRing(){
+    rx += (cx - rx) * 0.15;
+    ry += (cy - ry) * 0.15;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a,button,.skill-card,.honor-card,.contact-card,.exp-card,.btn-primary,.btn-secondary').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+})();
+
+// ─── SCROLL PROGRESS ─────────────────────────────────────────────────────────
+(function(){
+  const bar = document.getElementById('scroll-bar');
+  function upd(){
+    const h = document.documentElement;
+    const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', upd);
+})();
+
+// ─── NAVBAR SCROLL ───────────────────────────────────────────────────────────
+(function(){
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+})();
+
+// ─── WATERMARK PARALLAX ───────────────────────────────────────────────────────
+(function(){
+  const wm = document.getElementById('watermark');
+  window.addEventListener('scroll', () => {
+    wm.style.transform = `translate(calc(-50% + ${window.scrollY * 0.25}px), -50%)`;
+  });
+})();
+
+// ─── PHOTO 3D TILT ───────────────────────────────────────────────────────────
+(function(){
+  const frame = document.getElementById('photo-tilt');
+  if(!frame) return;
+  frame.addEventListener('mousemove', e => {
+    const r = frame.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top)  / r.height - 0.5;
+    frame.style.transform = `perspective(500px) rotateX(${-y*16}deg) rotateY(${x*16}deg) scale(1.05)`;
+  });
+  frame.addEventListener('mouseleave', () => {
+    frame.style.transform = '';
+  });
+})();
+
+// ─── MAGNETIC BUTTON ─────────────────────────────────────────────────────────
+(function(){
+  const btn = document.getElementById('btn-mag');
+  if(!btn) return;
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) * 0.25;
+    const y = (e.clientY - r.top  - r.height/2) * 0.25;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+})();
+
+// ─── SKILL CARD TILT + GLOW ──────────────────────────────────────────────────
+document.querySelectorAll('.skill-card').forEach(card => {
+  const glow = card.querySelector('.skill-card-glow');
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    const cx2 = x / r.width  - 0.5;
+    const cy2 = y / r.height - 0.5;
+    card.style.setProperty('--rx', (-cy2 * 14) + 'deg');
+    card.style.setProperty('--ry', ( cx2 * 14) + 'deg');
+    if(glow){
+      glow.style.left = x + 'px';
+      glow.style.top  = y + 'px';
+    }
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+  });
+});
+
+// ─── COUNTER ANIMATION ────────────────────────────────────────────────────────
+function animateCounter(el){
+  if(el.dataset.animated) return;
+  el.dataset.animated = '1';
+  const target = parseInt(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1600;
+  const start = performance.now();
+  function frame(now){
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.floor(ease * target) + (t === 1 ? suffix : '');
+    if(t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ─── INTERSECTION OBSERVER (reveals + counters) ───────────────────────────────
+(function(){
+  const reveals = document.querySelectorAll('.reveal');
+  const counters = document.querySelectorAll('.counter');
+
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const delay = el.dataset.delay || 0;
+        setTimeout(() => el.classList.add('visible'), parseInt(delay));
+        revealObs.unobserve(el);
+      }
+    });
+  }, {threshold: 0.15, rootMargin: '0px 0px -50px 0px'});
+
+  // Add staggered delays within same parent
+  reveals.forEach((el, i) => {
+    const siblings = el.parentElement ? [...el.parentElement.querySelectorAll('.reveal')] : [];
+    const idx = siblings.indexOf(el);
+    el.dataset.delay = idx * 80;
+    revealObs.observe(el);
+  });
+
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        animateCounter(entry.target);
+        counterObs.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.5});
+
+  counters.forEach(el => counterObs.observe(el));
+})();
+
+// ─── EXPERIENCE STACKING CARDS ───────────────────────────────────────────────
+(function(){
+  const cards = document.querySelectorAll('.exp-card');
+  const obs = new IntersectionObserver(entries => {}, {threshold: [0, 0.5, 1]});
+
+  function updateCards(){
+    const scrollY = window.scrollY;
+    cards.forEach((card, i) => {
+      const rect = card.getBoundingClientRect();
+      const stickyTop = 100;
+      const nextCard = cards[i+1];
+      if(nextCard){
+        const nextRect = nextCard.getBoundingClientRect();
+        const overlap = stickyTop - nextRect.top;
+        if(overlap > 0){
+          const ratio = Math.min(overlap / 200, 1);
+          card.style.transform = `scale(${1 - ratio * 0.03})`;
+          card.style.opacity = 1 - ratio * 0.25;
+        } else {
+          card.style.transform = 'scale(1)';
+          card.style.opacity = '1';
+        }
+      }
+    });
+  }
+  window.addEventListener('scroll', updateCards);
+})();
+</script>
+</body>
+</html>
